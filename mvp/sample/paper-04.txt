@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+A Clinical Pilot of an Evidence-Grounded Reading Assistant
+
+Abstract
+We piloted an evidence-grounded reading assistant with clinicians who review biomedical literature. Our results indicate that clinicians accepted the assistant for triage, yet they requested traceable evidence before use in care decisions. The pilot combined brief training, four reading sessions, and exit interviews. We focus on workflow fit rather than diagnostic accuracy.
+
+Introduction
+Clinical reading involves quick decisions about relevance, quality, and applicability. A generative assistant may summarize several papers, but clinicians need to see the passage behind a recommendation. This pilot studied how eight clinicians used citation-linked summaries during a four-week period.
+
+Method
+Eight clinicians from one hospital joined the pilot. Each participant used the assistant for at least three literature questions. The system returned a summary, a list of sources, and passage-level citations. We observed the first and fourth sessions, collected interaction logs, and conducted exit interviews. The primary outcomes were perceived usefulness, trust, and the amount of source checking.
+
+Results
+Our results indicate that clinicians accepted the assistant for triage, yet they requested traceable evidence before use in care decisions. Participants opened the cited passage in 71 percent of sessions. Three participants said that a citation with a broken link was worse than no citation because it interrupted their reading. The assistant reduced the time to assemble an initial reading list, but the participants reported no reduction in evidence checking.
+
+Discussion
+The pilot suggests that workflow trust depends on the visibility of evidence, rather than on summary quality alone. A clinical reader needs to know why a paper is relevant and what part of the paper supports a statement. The findings also show that verification tools must be evaluated in the setting where the decision is made.
+
+Limitations and future work
+The quantitative evaluation uses a single benchmark and no retrieval-only baseline, so citation drift comparisons remain limited. The pilot involved eight clinicians in one hospital, and the short deployment limits conclusions about real-world usability. We did not log verification cost during the deployment. In contrast to earlier claims of stable citation verification, our results conflict with the original benchmark; the inconsistency may reflect different expert adjudication protocols. Future work should include multilingual evidence synthesis and low-resource languages. Future research should evaluate longitudinal real-world deployment across hospitals and log verification cost.
+
+Conclusion
+A clinical evidence assistant should be designed as a traceable reading aid. Pilot results motivate additional study of source checking and workflow cost, not a claim about improved clinical decisions.

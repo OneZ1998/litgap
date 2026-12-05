@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LitGap · 文献缺口工作台</title>
+  <meta name="description" content="面向研究生的证据锚定文献缺口识别与选题建议工作台">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <section id="loginView" class="login-view" aria-labelledby="loginTitle">
+      <div class="login-frame">
+        <div class="brand brand-large">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>
+            <strong>LitGap</strong>
+            <small>Evidence-first research workbench</small>
+          </span>
+        </div>
+        <div class="lock-card">
+          <div class="eyebrow">本机证据工作台</div>
+          <h1 id="loginTitle">从文献到可核查的选题</h1>
+          <p>上传文献，定位原文证据，识别研究缺口，再生成带来源映射的选题建议。</p>
+          <form id="loginForm" class="stack-sm" novalidate>
+            <label class="field">
+              <span>访问口令</span>
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" required placeholder="输入访问口令">
+            </label>
+            <button id="loginButton" class="btn primary wide" type="submit">进入工作台</button>
+            <p id="loginMessage" class="form-message" role="alert"></p>
+          </form>
+          <div class="login-note">
+            <span id="loginModeLabel">正在检查分析模式…</span>
+            <span>演示口令请查看 <code>mvp/README.md</code></span>
+          </div>
+        </div>
+        <p class="login-foot">M1 核心路线：导入 → 解析与证据 → 缺口 → 选题 → 导出</p>
+        <noscript><p class="banner warn">此工作台需要启用 JavaScript。</p></noscript>
+      </div>
+    </section>
+
+    <div id="mainView" hidden>
+      <header class="topbar">
+        <button class="brand" type="button" data-action="go-projects" aria-label="返回项目列表">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>
+            <strong>LitGap</strong>
+            <small>文献缺口工作台</small>
+          </span>
+        </button>
+        <div class="topbar-center">
+          <div id="projectPill" class="project-pill" hidden>
+            <strong id="projectPillName"></strong>
+            <span id="projectPillMeta"></span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="healthBadge" class="badge gray">模式未知</span>
+          <button class="chip-btn" type="button" data-action="go-projects">项目</button>
+          <button class="chip-btn" type="button" data-action="logout">退出</button>
+        </div>
+      </header>
+
+      <main id="projectsView" class="projects-view" hidden>
+        <section class="projects-hero">
+          <div class="eyebrow">M1 · Core route</div>
+          <h1>让每一个研究缺口都<br><em>回到原文一句话</em></h1>
+          <p>本机运行、单口令访问。真实解析 PDF/TXT/MD，自动抽取可定位证据，生成缺口卡片与带证据映射的选题建议。</p>
+          <div class="scope-strip">
+            <span><strong>已实现</strong> 文本型 PDF/TXT/MD 导入</span>
+            <span><strong>已实现</strong> anchored 证据与 4 类缺口</span>
+            <span><strong>已实现</strong> Markdown / JSON 导出</span>
+            <span><strong>本轮不做</strong> 引文扩展、地图、查新、OCR</span>
+          </div>
+        </section>
+
+        <div class="projects-layout">
+          <section class="card pad create-card" aria-labelledby="createTitle">
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">新建项目</div>
+                <h2 id="createTitle">开始一次证据调研</h2>
+              </div>
+            </div>
+            <form id="projectForm" class="stack-sm">
+              <label class="field">
+                <span>项目名称</span>
+                <input id="projectNameInput" name="name" maxlength="120" required placeholder="例如：AI 辅助文献综述的引用核查">
+              </label>
+              <label class="field">
+                <span>研究主题（可跳过）</span>
+                <textarea id="projectTopicInput" name="topic" maxlength="1000" rows="3" placeholder="一句话描述你想调研的主题或困惑"></textarea>
+              </label>
+              <button id="projectSubmit" class="btn primary" type="submit">创建项目</button>
+              <p id="projectsMessage" class="form-message" role="alert"></p>
+            </form>
+            <div class="divider"></div>
+            <p class="note">项目存储在 <code>mvp/data/</code>。M1 为单口令共享工作区，不提供账号隔离。</p>
+          </section>
+
+          <section class="projects-list-panel" aria-labelledby="projectListTitle">
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">工作区</div>
+                <h2 id="projectListTitle">已有项目</h2>
+              </div>
+              <span id="projectListCount" class="muted small"></span>
+            </div>
+            <div id="projectGrid" class="project-grid"></div>
+            <div id="projectsEmpty" class="empty" hidden>
+              <strong>还没有项目</strong>
+              <span>在左侧创建项目，再导入 6 篇示例文献或自己的文本型文献。</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="projects-footer">
+          <span>LitGap M1 v0.1.0</span>
+          <span>证据规则：原文 slice 必须等于引句；失败证据隔离。</span>
+        </footer>
+      </main>
+
+      <div id="workspaceView" class="app-body" hidden>
+        <aside class="sidebar" aria-label="项目步骤导航">
+          <div class="sidebar-label">当前项目</div>
+          <div id="sidebarProject" class="sidebar-project"></div>
+          <div class="sidebar-label">工作流</div>
+          <nav id="stepNav" class="step-nav"></nav>
+          <div class="sidebar-footer">
+            <div class="sidebar-note">
+              <strong>M1 范围</strong><br>
+              只分析本轮上传文献。无引文扩展、地图、查新与 OCR；低置信度结果需人工核查。
+            </div>
+          </div>
+        </aside>
+        <main id="workspaceMain" class="main" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div id="drawerScrim" class="scrim" hidden data-action="close-drawer"></div>
+    <aside id="drawer" class="drawer" hidden aria-label="证据抽屉" tabindex="-1"></aside>
+    <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+    <input id="fileInput" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" multiple hidden>
+  </div>
+</body>
+</html>

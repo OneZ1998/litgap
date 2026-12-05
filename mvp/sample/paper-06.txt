@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+Replication and Contrast in Evidence-Grounded Summarization Benchmarks
+
+Abstract
+We replicate an evidence-grounded summarization benchmark and test whether its ranking is stable under a second verification protocol. We find that two of five systems change rank under a different protocol. The replication includes two datasets, three model families, and a claim-level audit. We report both the reproduced ranking and the protocol-sensitive differences.
+
+Introduction
+Benchmarks are often used to compare evidence-grounded systems. A leaderboard can imply that one system is more trustworthy than another, but the result may depend on how citations are matched and judged. Replication is a basic check on that inference. This study asks whether a published ranking survives a change in the evidence verification protocol.
+
+Method
+We reproduced the original task using two public datasets. Five systems were available for comparison. The original protocol used automatic citation matching. Our replication added a stricter rule requiring the cited passage to contain an explicit support sentence. Two annotators reviewed a sample of 180 claims. We compared system ranks, unsupported-citation rates, and agreement between protocols.
+
+Results
+We find that two of five systems change rank under a different protocol. The top system under automatic matching remained first, but the second and fourth positions reversed. The stricter protocol increased unsupported citations for all systems, with the largest increase for answers containing long synthesized paragraphs. Annotator agreement on the strict labels was moderate. The original ranking was reproducible at the level of the broad ordering of the top and bottom systems.
+
+Discussion
+The replication shows that evidence verification protocols are part of the measurement instrument. A ranking is not a property of a system alone; it also reflects the label rule, the annotator instructions, and the unit of analysis. Protocol-sensitive ranking changes are therefore a substantive result rather than a nuisance.
+
+Limitations and future work
+A limitation of the replication is that it covers two benchmark datasets and one retrieval model, so the citation drift conclusions may not generalize. The evaluation protocol lacks a second retrieval model, so model and protocol effects cannot be fully separated. The benchmark evaluation lacks real-world deployment and longitudinal verification cost. In contrast to earlier citation verification claims of stable rankings, our results conflict with the original evaluation protocol. Future studies should include multilingual evidence synthesis and low-resource languages. Future work should connect benchmark results to real-world deployment and longitudinal verification cost.
+
+Conclusion
+Evidence-grounded benchmarks should report protocol sensitivity and replicate key comparisons. A single leaderboard is not enough to justify claims about the trustworthiness of an evidence assistant.

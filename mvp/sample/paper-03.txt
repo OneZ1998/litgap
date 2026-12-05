@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+LongContext Evidence Synthesis: Citation Consistency Under Expanding Context Windows
+
+Abstract
+We examine whether long-context models preserve citation consistency when they receive more retrieved material. We show that citation consistency declines when the context window doubles. The study compares three context sizes and reports citation drift at the level of individual claims. We release the annotation protocol and the aggregate results.
+
+Introduction
+Long-context models are promoted as a way to synthesize many papers in one pass. A longer context may improve coverage, but it can also make it harder to trace a claim to a specific source. Citation consistency captures whether a cited passage continues to support the same claim after the input context changes.
+
+Method
+We selected 30 review questions and retrieved passages for each question. The same prompts were run with context windows of 16k, 64k, and 128k tokens. An automatic matcher linked each citation to a passage. Two research assistants reviewed a stratified sample of 600 citations. We measured unsupported citations, citation drift, and answer length.
+
+Results
+We show that citation consistency declines when the context window doubles. The unsupported-citation share rose from 6.8 percent at 16k tokens to 17.5 percent at 128k tokens. Citations in the final third of a long answer were more likely to move to a different passage than citations near the beginning. Answer length increased by 64 percent across the same range.
+
+Discussion
+The results suggest that context is not a neutral container for evidence. Additional passages can change which source appears salient when a claim is written. The observed citation drift is small in absolute terms for short answers but large enough to matter for review writing, where one unsupported citation can affect a reader's judgment.
+
+Limitations and future work
+Our evaluation is limited to a single long-context model and one benchmark, so the citation drift estimates may not generalize. The study lacks a retrieval-only baseline, which limits comparison of the evaluation protocol. We did not observe real-world deployment or collect verification cost from users. However, our results conflict with prior citation verification reports of stable rankings; this inconsistency suggests that the evaluation protocol changes the conclusion. Future research should address multilingual evidence synthesis and cross-lingual transfer for low-resource languages. Future work should test longitudinal deployment in field settings and measure verification cost.
+
+Conclusion
+Citation consistency should be reported alongside answer quality when long-context synthesis is evaluated. Expanding the context window is a design choice with traceability consequences, not merely a capacity upgrade.

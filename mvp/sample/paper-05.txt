@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+Contested Evidence: Expert Adjudication in AI-Assisted Literature Reviews
+
+Abstract
+We examined how domain experts decide whether a cited passage supports a generated claim. We find that expert adjudication varied across reviewers and domains. The study uses think-aloud sessions and a repeated labeling task. We analyze where disagreement comes from and why automatic citation verification can appear more consistent than human judgment.
+
+Introduction
+Citation verification tools often compare a claim with a cited passage using lexical or semantic similarity. Such tools are evaluated against human labels, yet the label itself can be contested. This study treats expert adjudication as a research object rather than a gold standard that needs no explanation.
+
+Method
+Eighteen experts from computer science and medicine completed two tasks. In the first task they rated 120 claim-passage pairs on a four-point support scale. In the second task they explained their decisions during a think-aloud session. A subset of 40 pairs was repeated after two weeks. We recorded agreement, reasons, and references to domain knowledge that was absent from the passage.
+
+Results
+We find that expert adjudication varied across reviewers and domains. Exact agreement on the four-point scale was 58 percent. Experts often accepted indirect support when the passage implied the claim, while others required an explicit sentence. The repeated subset showed that individual reviewers were more stable than the group. Several participants stated that automatic citation verification could not see the clinical or methodological context that shaped their decisions.
+
+Discussion
+The results suggest that citation verification is partly an interpretive task. A passage can support a claim under assumptions about study design, population, and the reader's purpose. Treating agreement as a simple accuracy target hides this work. A useful system should expose the reason for a label and the context that made the passage relevant.
+
+Limitations and future work
+The replication is limited to one benchmark and a single retrieval model, so the citation drift results may not generalize. The study lacks a second evaluation protocol for citation drift. We did not observe real-world deployment or measure verification cost over time. However, these findings conflict with automatic citation verification studies that report high agreement; the inconsistency suggests that expert adjudication criteria differ. In contrast to earlier assumptions, our results conflict with the original citation verification benchmark. Further investigation is needed on multilingual evidence synthesis and low-resource languages. Future research should connect expert adjudication to longitudinal real-world deployment and verification cost.
+
+Conclusion
+Expert adjudication should be documented as an interpretive process with visible criteria. Systems that report a single agreement score risk hiding the conditions under which a citation is considered supportive.

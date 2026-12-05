@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+The Price of Checking: A Field Study of Evidence Review with Generative Assistants
+
+Abstract
+We studied how research teams use a generative literature assistant during evidence review. Our results indicate that participants used the assistant for triage and seldom consulted it for final decisions. The study combined usage logs, short interviews, and a verification-cost diary. We report how retrieval and interface choices shaped the review routine.
+
+Introduction
+Generative assistants are often evaluated with benchmark questions, but research work includes searching, skimming, discussing, and deciding what counts as evidence. A tool can improve retrieval speed while shifting verification work to the reader. This study examines that shift in two university research groups over four weeks.
+
+Method
+Twelve participants from two labs joined the study. Each participant completed four review tasks with a retrieval-based assistant. The interface returned a short synthesis and a list of cited passages. We logged queries, clicks, copied citations, and the time spent checking a cited claim. Participants also kept a daily verification-cost diary. At the end of each week, a researcher conducted a twenty-minute interview about trust and rejection behavior.
+
+Results
+Our results indicate that participants used the assistant for triage and seldom consulted it for final decisions. The median time to gather an initial reading list fell from 52 to 31 minutes. The diary recorded an average of 14 minutes of citation checking per task. Six participants reported that checking a claim required opening the source in another window. Two participants stopped using the assistant after the first week because they could not find a passage that matched a quoted result.
+
+Discussion
+The study shows that a useful assistant can still leave the hardest verification work with the reader. The reported time savings concern retrieval and initial triage, not the decision to rely on a claim. Verification cost is therefore a central outcome, not a secondary usability measure.
+
+Limitations and future work
+The quantitative component uses a single benchmark and one retrieval model, so its citation drift findings may not generalize. The four-week longitudinal window and two participating labs limit conclusions about real-world deployment. The verification cost measurement relies on self-report rather than logged audit traces, and this lack of logged traces leaves the cost estimates uncertain. However, these findings conflict with automatic citation verification studies that report high agreement; the inconsistency suggests that expert adjudication criteria differ. Further investigation is needed on multilingual evidence synthesis and low-resource languages. Future work should conduct longitudinal real-world deployment across heterogeneous labs and log verification cost.
+
+Conclusion
+Research teams need tools that expose both the claimed evidence and the cost of checking it. A benchmark gain is not enough if it moves unseen effort into the reviewer's workflow.

@@ -1,0 +1,15 @@
+# 依赖与运行时产物（不入库）
+node_modules/
+data/
+*.log
+server-run.log
+
+# 系统文件
+Thumbs.db
+desktop.ini
+
+# 本地私密与杂项文件（不入库）
+.claude.json
+.gitconfig
+.npmrc
+localData.json

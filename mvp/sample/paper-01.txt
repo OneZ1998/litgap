@@ -1,0 +1,24 @@
+Synthetic research note for the LitGap demonstration corpus. This document is not a real publication.
+
+TraceBench: Auditing Citation Support in Long-Context Literature Assistants
+
+Abstract
+Literature assistants increasingly retrieve long passages before generating a synthesis. We introduce TraceBench, a benchmark for auditing whether generated claims are supported by the cited passages. We find that citation drift increases as the retrieved context grows. The benchmark contains 480 questions and records citation-level labels for each answer.
+
+Introduction
+Retrieval-augmented assistants promise to reduce the effort of reading a large body of papers. Earlier work measured answer fluency and citation accuracy, but fluency is a weak proxy for evidence quality. TraceBench measures the relation between a generated claim and the passage it cites. The audit focuses on citation drift, which we define as a change in the cited passage or claim support when the available context changes.
+
+Method
+We assembled 480 questions across four areas of computer science. Each question was paired with retrieved passages from an open corpus. Three assistants generated answers with context windows of 8k, 32k, and 128k tokens. For every cited claim, we recorded the source passage and a support label. Automatic citation matching supplied an initial label, and a second pass checked whether the cited passage contained the claim content. The primary metric is the proportion of unsupported citations. A secondary metric records whether a citation moved to a different passage after the context window changed.
+
+Results
+We find that citation drift increases as the retrieved context grows. At 8k tokens the unsupported-citation rate was 7.2 percent. At 128k tokens it reached 18.1 percent. The pattern was consistent across the four subject areas. We also observed that longer answers contained more citations with weak support, even when the answer was judged fluent by two readers. The audit required 1,920 citation checks in total.
+
+Discussion
+The results suggest that context length can create a trade-off between breadth and traceability. An assistant that conditions on more passages may produce a more comprehensive answer, yet the added material also creates more opportunities for a claim to drift away from its source. TraceBench makes this trade-off visible at the level of individual citations.
+
+Limitations and future work
+Our evaluation uses a single benchmark of 480 questions and one retrieval model, so the observed citation drift may not generalize to other long-context systems. Because the benchmark lacks a second evaluation protocol, the citation drift comparison is limited to one experimental condition. The audit does not measure real-world deployment or the verification cost incurred by research teams. However, our results conflict with prior citation verification studies that report stable correspondence; this inconsistency suggests that evaluation protocols matter. Future work should extend multilingual evidence synthesis to low-resource languages and cross-lingual transfer settings. Future research should evaluate longitudinal real-world deployment and log verification cost across heterogeneous labs.
+
+Conclusion
+TraceBench provides a reproducible way to inspect citation support under different context conditions. The findings show that citation auditing should report drift and support together rather than treating citation accuracy as a single aggregate number.
