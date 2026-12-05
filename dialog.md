@@ -115,3 +115,7 @@
 
 - [2026-12-05 15:00] git 公网仓库 v0.1 | 仓库建立与推送 | Claude → 用户 | E:\paper\GAP 下 git init（分支 main）；新建 .gitignore 排除 node_modules/、data/、*.log 及本地私密文件（.claude.json/.gitconfig/.npmrc/localData.json——其中 .gitconfig 含个人邮箱与内网代理地址、localData.json 为无关字体杂项）；提交前用 git grep 扫描确认无 API key 泄露（命中仅为 CSS 类名 risk-list、测试断言与占位符）；gh 登录账号 OneZ1998；gh repo create litgap --public 创建 https://github.com/OneZ1998/litgap；直连 push 被重置（Connection reset），改用本地代理 127.0.0.1:7897（-c 参数单次生效）推送成功，首提交 567ba49（67 文件）；06-MVP 提交说明.md 已写入仓库链接（用户已将打包目录改名为 2026210383-衣俊同-缺口挖掘助手，同步复制到新路径）；注意：本变更仅新增 .gitignore 与 .git/，不取代 versions/ 快照纪律（文件级版本仍以快照为准）；commit 均用 git -c user.name/-c user.email 单次传参，未改任何 git 配置文件 | 用户「我需要公网代码仓库链接」+ gh auth login 完成 + AskUserQuestion 拍板 | .gitignore、.git/、CHANGELOG.md、dialog.md、打包目录\06-MVP\提交说明.md | 老师核查链接可访问性；后续文件变更如需同步仓库再推送 | 已确认 |
 
+- [2026-12-05 15:20] — | 用户提示词 | 用户 | 「在GitHub上生成临时公网链接」（链接已存在，本轮为确认与验证）；随后确认「是的 我需要」GitHub Pages 在线演示链接（点开即体验原型） | 用户本回合原始输入 | index.html（待新建）、GitHub Pages（待启用） | Pages 部署并验证 | 已确认 |
+
+- [2026-12-05 16:00] GitHub Pages v0.1 | 在线演示部署 | Claude → 用户 | 经用户确认启用 GitHub Pages：工作区根新建 index.html（meta refresh + JS 双跳转至 prototype.html，v0.1），使老师点 https://onez1998.github.io/litgap/ 根链接即进入原型；提交并推送（commit 身份与代理参数同前）；通过 gh api 启用 Pages（source branch=main、path=/）；页面内容 = 仓库根 prototype.html v0.2；不消耗任何 LLM token（原型纯离线演示数据） | 用户「是的 我需要」+ gh api 实测 | index.html、CHANGELOG.md、dialog.md、GitHub Pages 构建 | 验证 Pages 生效后将演示链接补入邮件与 06-MVP 提交说明 | 已确认 |
+

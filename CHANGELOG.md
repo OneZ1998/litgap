@@ -15,6 +15,7 @@
 | 06-开发计划.md | v0.2 | 2026-11-29 | versions/06-开发计划_v0.1_1129.md |
 | 07-试用记录.md | v0.1 | 2026-12-04 | —（首版，无快照） |
 | .gitignore | v0.1 | 2026-12-05 | —（首版，无快照） |
+| index.html | v0.1 | 2026-12-05 | —（首版，无快照；GitHub Pages 跳转页） |
 | mvp/package.json | v0.2 | 2026-11-29 | versions/package_v0.1_1129.json |
 | mvp/server.js | v0.2 | 2026-11-29 | versions/server_v0.1_1129.js |
 | mvp/src/config.js | v0.1 | 2026-11-29 | —（首版，无快照） |
@@ -197,10 +198,10 @@
 
 ## v0.1（git 公网仓库）— 2026-12-05 15:00
 
-- 变更文件：.gitignore（新建，首版）、GitHub 公开仓库 https://github.com/OneZ1998/litgap
-- 变更原因：用户要求公网代码仓库链接（讲义 06-MVP 交付项）。经用户拍板：公开仓库 + 推送整个项目；git init 后排除 node_modules/、data/、*.log 及本地私密文件（.claude.json/.gitconfig/.npmrc/localData.json），首提交 67 文件（567ba49，作者 Oliver Yi <yijuntong1998@163.com>）；直连推送被重置，改走本地代理 127.0.0.1:7897 推送成功；06-MVP 提交说明已写入仓库链接；本变更不取代 versions/ 快照纪律（文件级版本仍以快照为准）
-- 对应 dialog.md 记录：[2026-12-05 15:00] git 公网仓库建立与推送
-- 回滚方法：git 仓库可删除重建；工作区文件未改动（仅新增 .gitignore 与 .git/）
+- 变更文件：.gitignore（新建，首版）、index.html（新建，首版，GitHub Pages 跳转页）、GitHub 公开仓库 https://github.com/OneZ1998/litgap、GitHub Pages 在线演示（https://onez1998.github.io/litgap/）
+- 变更原因：用户要求公网代码仓库链接（讲义 06-MVP 交付项）。经用户拍板：公开仓库 + 推送整个项目；git init 后排除 node_modules/、data/、*.log 及本地私密文件（.claude.json/.gitconfig/.npmrc/localData.json），首提交 67 文件（567ba49，作者 Oliver Yi <yijuntong1998@163.com>）；直连推送被重置，改走本地代理 127.0.0.1:7897 推送成功；06-MVP 提交说明已写入仓库链接；经用户确认启用 GitHub Pages：根目录 index.html 自动跳转 prototype.html，老师点根链接即可在线体验原型；本变更不取代 versions/ 快照纪律（文件级版本仍以快照为准）
+- 对应 dialog.md 记录：[2026-12-05 15:00] git 公网仓库建立与推送；[2026-12-05 16:00] GitHub Pages 部署
+- 回滚方法：git 仓库可删除重建；工作区文件未改动（仅新增 .gitignore、index.html 与 .git/）；Pages 可在仓库 Settings 中关闭
 
 ## v0.1（作业打包）— 2026-12-04 11:00
 
